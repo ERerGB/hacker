@@ -1,6 +1,6 @@
 {
   "name": "hacker",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Improve a candidate through bounded, single-change experiments and full-corpus comparisons.",
   "author": {
     "name": "ERerGB"

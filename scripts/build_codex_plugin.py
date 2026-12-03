@@ -19,19 +19,16 @@ SOURCES = (
     "references/hacker-worker.md",
     "references/mutations.md",
     "references/stages.md",
+    "references/task-optimizer.md",
     "examples/classifier.md",
     "scripts/semantic_bootstrap_ollama.py",
+    "scripts/task_optimizer.py",
 )
 
 
 def payload(root):
-    sources = list(SOURCES)
-    optimizer = ("references/task-optimizer.md", "scripts/task_optimizer.py")
-    if any((root / path).exists() for path in optimizer):
-        sources.extend(optimizer)
-
     files = {}
-    for name in sources:
+    for name in SOURCES:
         source = root / name
         files[SKILL / name] = (source.read_bytes(), bool(source.stat().st_mode & 0o111))
     files[Path("LICENSE")] = ((root / "LICENSE").read_bytes(), False)

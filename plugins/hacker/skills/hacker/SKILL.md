@@ -7,7 +7,7 @@ description: >
 license: MIT
 metadata:
   author: ERerGB
-  version: "0.2.2"
+  version: "0.3.0"
   tags: problem-driven, best-practices, evidence-driven, optimization, agent-evolution, ralph-loop
 ---
 
@@ -22,6 +22,11 @@ Resolve candidate, scorer, corpus, allowed edits and success criteria. Reuse
 existing project definitions; set finite cycle/resource/deadline and no-improvement
 limits before running. A one-cycle request stays one cycle. Small corpora are
 usable with stated coverage limits; arbitrary case counts are not entry gates.
+
+Resolve the target task's durable state directory and load its [optimizer](references/task-optimizer.md).
+On first use, use the three worked examples there to design and save a verifier
+and mutation strategy for this task. On resume, reuse the saved revision. Pin
+the full optimizer revision hash for the entire baseline/trial comparison and log it with the task link.
 
 Use an existing deterministic scorer directly. For model-generated outputs, read
 [worker dispatch](references/hacker-worker.md): each isolated worker sees the
