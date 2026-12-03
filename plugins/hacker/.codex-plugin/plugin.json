@@ -1,6 +1,6 @@
 {
   "name": "hacker",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Improve a candidate through bounded, single-change experiments and full-corpus comparisons.",
   "author": {
     "name": "ERerGB"
@@ -9,6 +9,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Hacker",
+    "logo": "./assets/hacker-icon.png",
+    "composerIcon": "./assets/hacker-icon.png",
     "shortDescription": "Run bounded experiments with a project\u2019s own scorer and corpus.",
     "category": "Productivity"
   }

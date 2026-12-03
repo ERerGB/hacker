@@ -9,6 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = Path("plugins/hacker")
 SKILL = Path("skills/hacker")
+ICON = Path("assets/hacker-icon.png")
 SOURCES = (
     "SKILL.md",
     "references/config-schema.ts",
@@ -32,6 +33,7 @@ def payload(root):
         source = root / name
         files[SKILL / name] = (source.read_bytes(), bool(source.stat().st_mode & 0o111))
     files[Path("LICENSE")] = ((root / "LICENSE").read_bytes(), False)
+    files[ICON] = ((root / ICON).read_bytes(), False)
     entrypoint = files[SKILL / "SKILL.md"][0].decode()
     frontmatter = entrypoint.split("\n---\n", 1)[0]
     version = re.search(r'^  version: "([^"]+)"$', frontmatter, re.MULTILINE)
@@ -46,6 +48,8 @@ def payload(root):
         "skills": "./skills/",
         "interface": {
             "displayName": "Hacker",
+            "logo": f"./{ICON.as_posix()}",
+            "composerIcon": f"./{ICON.as_posix()}",
             "shortDescription": "Run bounded experiments with a project’s own scorer and corpus.",
             "category": "Productivity",
         },

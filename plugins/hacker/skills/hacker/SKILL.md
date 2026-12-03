@@ -7,7 +7,7 @@ description: >
 license: MIT
 metadata:
   author: ERerGB
-  version: "0.3.0"
+  version: "0.3.1"
   tags: problem-driven, best-practices, evidence-driven, optimization, agent-evolution, ralph-loop
 ---
 
