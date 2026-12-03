@@ -1,0 +1,15 @@
+{
+  "name": "hacker",
+  "version": "0.2.2",
+  "description": "Improve a candidate through bounded, single-change experiments and full-corpus comparisons.",
+  "author": {
+    "name": "ERerGB"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Hacker",
+    "shortDescription": "Run bounded experiments with a project\u2019s own scorer and corpus.",
+    "category": "Productivity"
+  }
+}
