@@ -55,6 +55,32 @@ Built for the [Magpie](https://github.com/nicobailey/magpie) agent pipeline, whe
 
 ## Try It
 
+### Codex plugin
+
+From the root of your Hacker checkout, register the local marketplace and install the plugin once.
+
+```bash
+codex plugin marketplace add .
+codex plugin add hacker@hacker-local
+```
+
+Open a new Codex chat in the project you want to improve. Use paths and a scorer from that project. For example, a classifier project with a `make eval` target could ask:
+
+> Use the `hacker:hacker` skill to improve `prompts/classifier.md`. Run `make eval` on the full `tests/cases.jsonl` corpus. Fix C17 and preserve every previously passing case. Change only the classifier, spend at most one cycle and five minutes, and record per-case results and the decision in `eval/runs/`.
+
+When maintaining the plugin, edit the root skill and its resources, rebuild with `python3 scripts/build_codex_plugin.py`, and verify the distribution with `python3 scripts/build_codex_plugin.py --check`.
+
+To repeat the cross-project smoke test, choose fresh paths for the installation and consumer repositories.
+
+```bash
+python3 tests/plugin_smoke/smoke.py install /tmp/hacker-smoke-config
+python3 tests/plugin_smoke/smoke.py prepare /tmp/hacker-smoke-projects
+```
+
+Open each generated project (`accept` and `rollback`) in a Codex session using that installation. Ask the installed Hacker skill to execute the project's `REQUEST.md`. From the Hacker checkout, run `python3 tests/plugin_smoke/smoke.py verify /tmp/hacker-smoke-projects` to check the full-corpus scores, decision and final candidate.
+
+### Cursor skill
+
 ```bash
 # Drop the skill into your project
 cp -r hacker/ .cursor/skills/hacker/
