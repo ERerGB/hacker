@@ -1,0 +1,20 @@
+{
+  "name": "hacker-local",
+  "interface": {
+    "displayName": "Hacker"
+  },
+  "plugins": [
+    {
+      "name": "hacker",
+      "source": {
+        "source": "local",
+        "path": "./plugins/hacker"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

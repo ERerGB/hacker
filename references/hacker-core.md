@@ -27,7 +27,9 @@ Violation of any invariant invalidates the cycle.
 
 ### 1. Score
 
-Run the domain scorer against the full corpus.
+Load or design the [task optimizer](task-optimizer.md) and pin its revision.
+Run its domain scorer against the full corpus. Record the full optimizer revision hash
+with each cycle so a later run can reproduce the comparison.
 
 - Record pass/fail + aggregate stats.
 - The scorer is **project-configured** — a script, a function, a test suite. Hacker-core does not prescribe the scorer format.

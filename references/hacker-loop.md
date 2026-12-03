@@ -45,6 +45,7 @@ Run exactly ONE hacker-core cycle (score -> diagnose -> mutate -> re-run -> log)
 - Scorer: {{ scorer_command }}
 - Cycle log and remaining budget: {{ state_path }}
 - Candidate and accepted baseline: {{ candidate_path }}, {{ baseline_revision }}
+- Task optimizer resource and pinned revision hash: {{ optimizer_path }}, {{ optimizer_revision }}
 - Invocation deadline: {{ deadline }}
 
 ## Cycle (per hacker-core contract)
